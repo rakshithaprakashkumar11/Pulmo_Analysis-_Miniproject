@@ -1,0 +1,24 @@
+{
+  "metrics": {
+    "loss": 0.7098153829574585,
+    "accuracy": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "auc": 1.0
+  },
+  "dataset_info": {
+    "total_images": 40,
+    "cancer_images": 20,
+    "normal_images": 20,
+    "image_size": [
+      64,
+      64
+    ],
+    "class_distribution": {
+      "cancer": 20,
+      "normal": 20
+    }
+  },
+  "architecture": "LSTM-CNN Hybrid (Optimized)",
+  "training_status": "completed"
+}

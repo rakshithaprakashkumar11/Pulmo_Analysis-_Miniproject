@@ -1,0 +1,291 @@
+LUNGDETECT AI - COMPLETE FILE STRUCTURE
+================================================================================
+
+PROJECT ROOT/
+│
+├── Frontend Configuration
+│   ├── package.json                 - NPM dependencies and scripts
+│   ├── vite.config.ts               - Vite bundler configuration
+│   ├── tsconfig.json                - TypeScript configuration
+│   ├── tsconfig.app.json            - App-specific TypeScript config
+│   ├── tsconfig.node.json           - Node TypeScript config
+│   ├── tailwind.config.js           - Tailwind CSS configuration
+│   ├── postcss.config.js            - PostCSS configuration
+│   ├── eslint.config.js             - ESLint configuration
+│   ├── index.html                   - HTML entry point
+│   └── .env                         - Environment variables
+│
+├── Documentation
+│   ├── README.md                    - Complete project documentation
+│   ├── SETUP.md                     - Detailed setup instructions
+│   ├── QUICK_START.txt              - Quick start guide
+│   ├── IMPLEMENTATION_SUMMARY.md    - Technical implementation details
+│   └── FILE_STRUCTURE.txt           - This file
+│
+├── Frontend Code (src/)
+│   ├── main.tsx                     - React entry point
+│   ├── App.tsx                      - Main application component (87 lines)
+│   ├── index.css                    - Global styles
+│   ├── vite-env.d.ts                - Vite environment types
+│   │
+│   ├── components/
+│   │   ├── Header.tsx               - Navigation header (42 lines)
+│   │   ├── ImageUploader.tsx        - Image upload interface (126 lines)
+│   │   ├── ModelStats.tsx           - Model metrics dashboard (88 lines)
+│   │   └── index.ts                 - Component exports
+│   │
+│   ├── hooks/
+│   │   ├── usePrediction.ts         - Prediction logic hook (60 lines)
+│   │   ├── useModelInfo.ts          - Model info hook (25 lines)
+│   │   ├── useBackendStatus.ts      - Backend status hook (20 lines)
+│   │   └── index.ts                 - Hook exports
+│   │
+│   ├── services/
+│   │   ├── api.ts                   - API client service (37 lines)
+│   │   ├── supabaseClient.ts        - Supabase client (73 lines)
+│   │   └── (exports services)
+│   │
+│   └── types/
+│       └── index.ts                 - TypeScript interfaces (35 lines)
+│
+├── Backend Code (backend/)
+│   ├── app.py                       - Flask application (40 lines)
+│   ├── train_model.py               - Model training script (95 lines)
+│   ├── config.py                    - Configuration (30 lines)
+│   ├── requirements.txt             - Python dependencies
+│   ├── __init__.py                  - Package marker
+│   │
+│   ├── models/
+│   │   ├── lstm_model.py            - LSTM model class (245 lines)
+│   │   ├── __init__.py              - Package marker
+│   │   ├── lung_cancer_lstm_model.h5 - Trained model (generated)
+│   │   ├── training_metrics.json    - Training metrics (generated)
+│   │   └── .gitkeep                 - Directory marker
+│   │
+│   ├── preprocessing/
+│   │   ├── image_processor.py       - Image preprocessing (109 lines)
+│   │   ├── __init__.py              - Package marker
+│   │   └── (exports ImageProcessor)
+│   │
+│   ├── utils/
+│   │   ├── data_loader.py           - Dataset loader (123 lines)
+│   │   ├── kaggle_downloader.py     - Kaggle integration (85 lines)
+│   │   ├── __init__.py              - Package marker
+│   │   └── (exports utilities)
+│   │
+│   ├── api/
+│   │   ├── routes.py                - Flask API routes (137 lines)
+│   │   ├── __init__.py              - Package marker
+│   │   └── (exports api_bp)
+│   │
+│   ├── datasets/                    - Dataset directory (generated)
+│   │   └── .gitkeep                 - Directory marker
+│   │
+│   ├── uploads/                     - Uploaded files (generated)
+│   │   └── .gitkeep                 - Directory marker
+│   │
+│   └── venv/                        - Virtual environment (generated)
+│
+├── Startup Scripts
+│   ├── start_backend.sh             - macOS/Linux startup script
+│   └── start_backend.bat            - Windows startup script
+│
+├── Configuration Files
+│   ├── .env                         - Environment variables (user-specific)
+│   ├── .env.example                 - Example env template
+│   ├── .gitignore                   - Git ignore rules
+│   ├── .bolt/                       - Bolt configuration
+│   │   ├── config.json              - Bolt settings
+│   │   └── prompt                   - Bolt prompt
+│   │
+│   └── Generated Files/
+│       ├── dist/                    - Built frontend (generated)
+│       ├── node_modules/            - NPM packages (generated)
+│       └── package-lock.json        - Dependency lock file
+│
+================================================================================
+
+LINES OF CODE SUMMARY
+================================================================================
+
+Frontend (TypeScript/React):
+  - Components: ~256 lines
+  - Hooks: ~105 lines
+  - Services: ~110 lines
+  - Types: ~35 lines
+  - App: ~87 lines
+  TOTAL FRONTEND: ~593 lines
+
+Backend (Python):
+  - Models: ~245 lines
+  - Preprocessing: ~109 lines
+  - Utils: ~208 lines
+  - API Routes: ~137 lines
+  - Training Script: ~95 lines
+  - Flask App: ~40 lines
+  - Config: ~30 lines
+  TOTAL BACKEND: ~864 lines
+
+Documentation: ~600 lines
+
+TOTAL PROJECT: ~2,100 lines of code + comprehensive documentation
+
+================================================================================
+
+KEY FILES BY PURPOSE
+================================================================================
+
+Image Processing:
+  - backend/preprocessing/image_processor.py
+    * X-ray and CT scan preprocessing
+    * Contrast enhancement (CLAHE)
+    * Normalization and resizing
+
+Model Training:
+  - backend/train_model.py
+    * Dataset loading and preparation
+    * Model architecture definition
+    * Training with validation
+    * Metrics calculation and saving
+
+API Endpoints:
+  - backend/api/routes.py
+    * /health - Health check
+    * /model/info - Model metrics
+    * /predict - Single prediction
+    * /predict/batch - Batch predictions
+    * /dataset/info - Dataset statistics
+
+Frontend UI:
+  - src/components/ImageUploader.tsx
+    * Drag-and-drop interface
+    * Image preview
+    * Result display
+
+  - src/components/ModelStats.tsx
+    * Performance metrics visualization
+    * Model architecture info
+    * Dataset statistics
+
+Database Integration:
+  - src/services/supabaseClient.ts
+    * Prediction history storage
+    * User data management
+    * Statistics tracking
+
+  Database Schema:
+  - backend/migrations/create_lung_cancer_tables
+    * predictions table
+    * prediction_history table
+    * RLS policies
+
+================================================================================
+
+DEPLOYMENT ARTIFACTS
+================================================================================
+
+Frontend Build:
+  dist/
+    ├── index.html          (0.69 KB)
+    ├── assets/
+    │   ├── index-*.css     (15.53 KB gzipped: 3.49 KB)
+    │   └── index-*.js      (288.29 KB gzipped: 85.70 KB)
+    └── Total: ~304 KB
+
+Backend Model:
+  backend/models/
+    └── lung_cancer_lstm_model.h5  (~200-400 MB)
+
+Total Deployment Size:
+  Frontend: ~304 KB
+  Backend: ~400 MB (mostly model)
+  Database: ~10 MB (schema)
+
+================================================================================
+
+SUPPORTED IMAGE FORMATS
+================================================================================
+
+Input Formats:
+  - JPEG (.jpg, .jpeg)
+  - PNG (.png)
+  - DICOM (.dcm) - optional
+
+Processing:
+  - Grayscale conversion
+  - 224x224 standardization
+  - Medical-specific preprocessing
+  - Sequence augmentation
+
+Output:
+  - Cancer/Normal classification
+  - Confidence scores (0-1)
+  - Medical metadata preservation
+
+================================================================================
+
+API ENDPOINTS SUMMARY
+================================================================================
+
+GET /api/health
+  Response: {status: "running", service: "...", version: "..."}
+
+GET /api/model/info
+  Response: {metrics: {...}, dataset_info: {...}, architecture: "..."}
+
+GET /api/dataset/info
+  Response: {dataset_info: {...}, metrics: {...}, architecture: "..."}
+
+POST /api/predict
+  Input: multipart/form-data (file, image_type)
+  Response: {prediction: {...}, image_type: "...", confidence: ...}
+
+POST /api/predict/batch
+  Input: JSON {images: [{data: "base64", ...}, ...]}
+  Response: {total_images: N, results: [...], timestamp: "..."}
+
+================================================================================
+
+DATABASE TABLES
+================================================================================
+
+predictions
+  - id (UUID, PK)
+  - user_id (UUID, FK to auth.users)
+  - image_filename (text)
+  - image_type (text: 'xray' | 'ct_scan')
+  - prediction_result (text: 'cancer' | 'normal')
+  - confidence_score (float, 0-1)
+  - model_accuracy (float)
+  - created_at (timestamp)
+  - Indexes: (user_id, created_at), (prediction_result)
+
+prediction_history
+  - id (UUID, PK)
+  - user_id (UUID, FK to auth.users, UNIQUE)
+  - total_predictions (integer)
+  - cancer_detections (integer)
+  - average_confidence (float)
+  - last_prediction_date (timestamp)
+  - updated_at (timestamp)
+  - Indexes: (user_id)
+
+Security: RLS enabled with user-level policies
+
+================================================================================
+
+DIRECTORY SIZE (Approximate)
+================================================================================
+
+Frontend Code (src/):         ~50 KB
+Backend Code (backend/):      ~100 KB
+Node Modules (node_modules/): ~300 MB
+Backend Python Packages:      ~500 MB (dependencies)
+Model File:                   ~400 MB (LSTM)
+Build Output (dist/):         ~300 KB
+Documentation:                ~100 KB
+
+Total with dependencies:      ~1.5 GB
+Minimal installation:         ~450 MB
+
+================================================================================
